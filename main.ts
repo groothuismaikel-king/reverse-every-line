@@ -1,3 +1,4 @@
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
-const [file] = readdirSync('/input'), text = readFileSync('/input/' + file, 'utf8');
-writeFileSync('/output/' + file.replace(/in$/, 'out'), text && text.replace(/\n$/, '').split('\n').map((line) => [...line].reverse().join('') + '\n').join(''));
+import{readdirSync as r,readFileSync as d,writeFileSync as w}from'fs'
+let f=r('/input')[0],a=d('/input/'+f,'utf8').split('\n')
+a.at(-1)||a.pop()
+w('/output/'+f.slice(0,-2)+'out',a.map(l=>[...l].reverse().join('')+'\n').join(''))
