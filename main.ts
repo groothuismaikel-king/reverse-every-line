@@ -1,4 +1,5 @@
-import{readdirSync as r,readFileSync as d,writeFileSync as w}from'fs'
-let f=r('/input')[0],a=d('/input/'+f,'utf8').split('\n')
-a.at(-1)||a.pop()
-w('/output/'+f.slice(0,-2)+'out',a.map(l=>[...l].reverse().join('')+'\n').join(''))
+import { readdirSync, readFileSync, writeFileSync } from 'fs'
+const name = readdirSync('/input')[0]
+const lines = readFileSync('/input/' + name, 'utf8').split('\n')
+lines.at(-1) || lines.pop()
+writeFileSync('/output/' + name.replace('.in', '.out'), lines.map((line) => [...line].reverse().join('') + '\n').join(''))
